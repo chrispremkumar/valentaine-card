@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Valentine Proposal 💖</title>
+
+<script src="https://cdn.tailwindcss.com"></script>
+
+<style>
+body { overflow-x: hidden; }
+
+/* Floating Hearts */
+.heart {
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ff4d6d;
+  transform: rotate(45deg);
+  animation: floatUp 6s linear infinite;
+  opacity: 0.6;
+}
+.heart::before,
+.heart::after {
+  content: "";
+  position: absolute;
+  width: 18px;
+  height: 18px;
+  background: #ff4d6d;
+  border-radius: 50%;
+}
+.heart::before { top: -9px; left: 0; }
+.heart::after { left: -9px; top: 0; }
+
+@keyframes floatUp {
+  0% { transform: translateY(0) rotate(45deg); opacity: 0.7; }
+  100% { transform: translateY(-900px) rotate(45deg); opacity: 0; }
+}
+
+/* Flip Card */
+.flip-card {
+  perspective: 1000px;
+}
+.flip-card-inner {
+  transition: transform 0.8s;
+  transform-style: preserve-3d;
+}
+.flip-card.flipped .flip-card-inner {
+  transform: rotateY(180deg);
+}
+.flip-card-front,
+.flip-card-back {
+  backface-visibility: hidden;
+}
+.flip-card-back {
+  transform: rotateY(180deg);
+}
+</style>
+</head>
+
+<body class="bg-gradient-to-b from-rose-200 via-pink-200 to-rose-300 min-h-screen relative text-center px-4 py-8">
+
+<div id="hearts-container" class="absolute inset-0 z-0"></div>
+
+<div class="relative z-10 max-w-sm mx-auto">
+
+<h1 class="text-3xl font-bold text-rose-700">
+ Happy Valentines Day My love  💘
+</h1>
+
+<p class="mt-2 text-rose-800 text-sm">
+  My Dear Durga
+</p>
+
+<!-- Name Input -->
+<div class="mt-6">
+  <input id="nameInput"
+    type="text"
+    placeholder="Enter your name Ms.Durga 💕"
+    class="w-full p-3 rounded-xl shadow-md focus:outline-none text-center text-rose-700">
+</div>
+
+<button id="generateBtn"
+  class="mt-4 bg-rose-500 text-white px-6 py-2 rounded-full shadow active:scale-95 transition">
+  Create Magic ✨
+</button>
+
+<!-- Proposal Section -->
+<div id="proposalSection" class="hidden mt-8 space-y-6">
+
+  <h2 id="proposalText"
+      class="text-xl font-semibold text-rose-700 animate-pulse">
+  </h2>
+    <!-- Romantic Image Collage -->
+    <div class="relative mt-6 w-full h-56">
+
+    <!-- Image 1 -->
+    <img 
+        src="./assets/WhatsApp Image 2026-02-15 at 20.16.28.jpeg"
+        class="absolute left-2 top-4 w-36 h-44 object-cover rounded-2xl shadow-xl rotate-[-6deg] transition duration-300 active:scale-105"
+    />
+
+    <!-- Image 2 -->
+    <img 
+        src="./assets/WhatsApp Image 2026-02-15 at 20.17.24.jpeg"
+        class="absolute right-2 top-0 w-36 h-44 object-cover rounded-2xl shadow-xl rotate-[6deg] transition duration-300 active:scale-105"
+    />
+
+    </div>
+  <!-- Proposal Button -->
+  <button id="proposeBtn"
+    class="bg-pink-600 text-white px-6 py-3 rounded-full shadow-lg active:scale-95 transition">
+    Will You Be Mine Forever? 💍
+  </button>
+
+  <!-- Response -->
+  <div id="responseText"
+    class="hidden text-2xl font-bold text-rose-800 animate-bounce">
+    She Said YES!!! ❤️💍
+  </div>
+
+  <!-- Flip Card -->
+  <div class="flip-card w-full h-56 mt-8">
+    <div class="flip-card-inner relative w-full h-full">
+
+      <!-- Front -->
+      <div class="flip-card-front absolute w-full h-full bg-white rounded-2xl shadow-xl flex items-center justify-center">
+        <p class="text-rose-600 font-semibold">
+          Tap to open Love Letter 💌
+        </p>
+      </div>
+
+        <!-- Back -->
+        <div class="flip-card-back absolute w-full h-full rounded-2xl shadow-xl overflow-hidden">
+            <!-- Background Image -->
+            <div class="absolute inset-0 bg-cover bg-center"
+                style="background-image: url('./assets/WhatsApp\ Image\ 2026-02-15\ at\ 20.16.28.jpeg');">
+            </div>
+
+            <!-- Dark Overlay -->
+            <div class="absolute inset-0 bg-black/40"></div>
+
+            <!-- Text Content -->
+            <div class="relative z-10 flex items-center justify-center h-full p-4 text-white text-center">
+                <p id="letterText" class="text-sm leading-relaxed"></p>
+            </div>
+
+        </div>
+
+
+    </div>
+  </div>
+
+</div>
+
+<!-- Romantic Music -->
+<audio id="bgMusic" loop>
+  <source src="./assets/96_violin.mp3" type="audio/mpeg">
+</audio>
+
+</div>
+
+<script>
+
+// Floating Hearts
+function createHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+  document.getElementById("hearts-container").appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}
+setInterval(createHeart, 400);
+
+
+// Generate Proposal
+document.getElementById("generateBtn").addEventListener("click", () => {
+  const name = document.getElementById("nameInput").value.trim();
+  if (!name) return alert("Enter a name first 💖");
+
+  document.getElementById("proposalSection").classList.remove("hidden");
+
+  document.getElementById("proposalText").innerText =
+    name + ", from the moment you came into my life, everything changed 💕";
+
+  document.getElementById("letterText").innerText =
+    "Dear " + name + ",\n\nYou are my happiness, my peace, my forever. I promise to love you today, tomorrow and always. ❤️";
+
+  document.getElementById("bgMusic").play();
+});
+
+
+// Proposal Animation
+document.getElementById("proposeBtn").addEventListener("click", () => {
+  document.getElementById("responseText").classList.remove("hidden");
+  document.getElementById("proposeBtn").style.display = "none";
+});
+
+
+// Flip Card
+document.querySelector(".flip-card").addEventListener("click", function () {
+  this.classList.toggle("flipped");
+});
+
+</script>
+
+</body>
+</html>
